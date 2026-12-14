@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FUTPAT | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070d19;
+            --topbar-bg: #0b1322;
+            --sidebar-bg: #0b1322;
+            --panel: #111c2e;
+            --panel-gradient: linear-gradient(145deg, #121e32, #0e1728);
+            --line: #1c2b42;
+            --orange: #ff6801;
+            --orange-bright: #ff7900;
+            --text: #edf3ff;
+            --muted: #8899b0;
+            --green: #10cc76;
+            --blue: #2280ff;
+            --purple: #8b48f5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 14px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* Topbar */
+        .topbar {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 0 24px;
+            background: var(--topbar-bg);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            width: 200px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            font-size: 20px;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .logo small {
+            display: block;
+            font-size: 9px;
+            color: var(--muted);
+            line-height: 1;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: 0;
+            color: white;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search {
+            max-width: 520px;
+            flex: 1;
+            position: relative;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 10px 15px 10px 38px;
+            background: #101a2b;
+            border: 1px solid #1e2f47;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .search input::placeholder {
+            color: #637795;
+        }
+
+        .search:before {
+            content: "🔍";
+            position: absolute;
+            left: 12px;
+            top: 10px;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        .top-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .top-right button {
+            background: transparent;
+            border: 0;
+            color: white;
+        }
+
+        .top-right .site {
+            border: 1px solid var(--line);
+            padding: 8px 14px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #c7d5e8;
+            background: #111b2c;
+        }
+
+        .notif-badge {
+            position: relative;
+            background: #111b2c;
+            border: 1px solid var(--line);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .notif-badge::after {
+            content: "3";
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            background: var(--orange);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            display: grid;
+            place-items: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Layout */
+        .layout {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            min-height: calc(100vh - 64px);
+        }
+
+        .sidebar {
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--line);
+            padding: 16px 10px;
+            position: sticky;
+            top: 64px;
+            height: calc(100vh - 64px);
+            overflow-y: auto;
+        }
+
+        .nav-title {
+            font-size: 11px;
+            color: #5d6f8a;
+            margin: 16px 10px 8px;
+            font-weight: 600;
+        }
+
+        .nav {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            margin: 3px 0;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #a4b4cb;
+            text-align: left;
+            font-size: 13.5px;
+            transition: 0.15s;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav:hover {
+            background: #142136;
+            color: #ffffff;
+        }
+
+        .nav.active {
+            background: var(--orange-bright);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(255, 121, 0, 0.25);
+        }
+
+        .nav .ico {
+            width: 18px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .nav .chevron {
+            font-size: 10px;
+            opacity: 0.6;
+        }
+
+        .support {
+            margin-top: 30px;
+            padding: 12px;
+            border: 1px solid #1a2a40;
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: 11px;
+            background: #0d1727;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Main Content */
+        main {
+            padding: 20px 24px;
+            max-width: 1800px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .pagehead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .pagehead-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pagehead-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--orange);
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .pagehead h1 {
+            font-size: 22px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .pagehead p {
+            color: var(--muted);
+            margin: 2px 0 0;
+            font-size: 12px;
+        }
+
+        .btn-header {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 18px;
+            background: var(--orange);
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .date-picker-btn {
+            background: #101c2e;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: #b0c2de;
+            padding: 8px 14px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: var(--panel-gradient);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .stat-info small {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .stat-value {
+            font-size: 26px;
+            font-weight: 800;
+            margin: 6px 0 4px;
+        }
+
+        .stat-change {
+            font-size: 11px;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-change span {
+            color: var(--muted);
+        }
+
+        .stat-icon-wrapper {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .stat-1 .stat-icon-wrapper {
+            background: rgba(38, 133, 255, 0.15);
+            color: #2685ff;
+        }
+
+        .stat-2 .stat-icon-wrapper {
+            background: rgba(24, 200, 120, 0.15);
+            color: #18c878;
+        }
+
+        .stat-3 .stat-icon-wrapper {
+            background: rgba(255, 121, 0, 0.15);
+            color: #ff7900;
+        }
+
+        .stat-4 .stat-icon-wrapper {
+            background: rgba(141, 70, 233, 0.15);
+            color: #8d46e9;
+        }
+
+        /* Chart Grid Layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 310px;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .panel {
+            background: var(--panel-gradient);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .panel-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-head h3 {
+            margin: 0;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .filter-dropdown {
+            background: #0d1727;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+        }
+
+        .panel-body {
+            padding: 16px;
+        }
+
+        /* SVG Line Chart */
+        .line-chart-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 16px;
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 10px;
+            justify-content: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Donut Chart */
+        .donut-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .donut-box {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin-bottom: 15px;
+        }
+
+        .donut-center {
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            width: 95px;
+            height: 95px;
+            background: #0d1727;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .donut-center small {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .donut-legend-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .donut-legend-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Right Column (Orders & Alerts) */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .order-item:last-child {
+            border: 0;
+        }
+
+        .order-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .order-info {
+            flex: 1;
+        }
+
+        .order-info b {
+            font-size: 12px;
+            display: block;
+        }
+
+        .order-info small {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .order-price {
+            text-align: right;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .pill.green {
+            background: rgba(24, 200, 120, 0.15);
+            color: #18c878;
+        }
+
+        .pill.blue {
+            background: rgba(38, 133, 255, 0.15);
+            color: #2685ff;
+        }
+
+        .pill.orange {
+            background: rgba(255, 121, 0, 0.15);
+            color: #ff7900;
+        }
+
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .alert-item:last-child {
+            border: 0;
+        }
+
+        .alert-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+        }
+
+        /* Inventory Table */
+        .inventory-panel {
+            margin-bottom: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 24px;
+            padding: 0 16px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .tab {
+            background: none;
+            border: 0;
+            color: var(--muted);
+            padding: 12px 0;
+            font-size: 13px;
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            color: var(--orange);
+            border-color: var(--orange);
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th {
+            color: var(--muted);
+            background: #0d1626;
+            text-align: left;
+            padding: 10px 16px;
+            font-weight: 500;
+        }
+
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .product-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .product-cell img {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .stock-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(24, 200, 120, 0.15);
+            color: #18c878;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .stock-badge.low {
+            background: rgba(255, 121, 0, 0.15);
+            color: #ff7900;
+        }
+
+        .stock-badge.out {
+            background: rgba(255, 60, 60, 0.15);
+            color: #ff3c3c;
+        }
+
+        .btn-action {
+            background: #142238;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            color: var(--muted);
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+
+        .btn-view-all {
+            background: var(--orange);
+            color: white;
+            border: 0;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Topbar -->
+    <header class="topbar">
+        <div class="logo">
+            <span class="logo-icon">🛒</span> FUT<span>PAT</span>
+            <small>অ্যাডমিন প্যানেল</small>
+        </div>
+        <button class="menu-btn">☰</button>
+        <div class="search">
+            <input placeholder="কিছু খুঁজুন...">
+        </div>
+        <div class="top-right">
+            <button class="site">🌐 ওয়েবসাইট দেখুন</button>
+            <div class="notif-badge">🔔</div>
+            <div class="user-profile">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
+                    class="avatar" alt="Admin">
+                <div>
+                    <b>Admin</b>
+                    <small style="display:block; color:var(--muted); font-size:10px;">সুপার অ্যাডমিন ⌄</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="nav-title">মূল ব্যবস্থাপনা</div>
+            <button class="nav active">
+                <div class="nav-left"><span class="ico">📊</span> ড্যাশবোর্ড</div>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">📦</span> পণ্য তালিকা</div>
+                <span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">📁</span> ক্যাটাগরি</div>
+                <span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">🛒</span> অর্ডার সমূহ</div>
+                <span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">👥</span> গ্রাহক ব্যবস্থাপনা</div>
+                <span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">📈</span> বিক্রয় রিপোর্ট</div>
+                <span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">🏭</span> স্টক ম্যানেজমেন্ট</div>
+                <span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">🏷️</span> কুপন</div>
+                <span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">🎧</span> সাপোর্ট টিকিট</div>
+                <span class="chevron">›</span>
+            </button>
+
+            <div class="nav-title">সিস্টেম সেটিংস</div>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">⚙️</span> সাইট সেটিংস</div>
+                <span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">💳</span> পেমেন্ট গেটওয়ে</div>
+                <span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">🔒</span> সদস্যতা পরিকল্পনা</div>
+                <span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">📋</span> সিস্টেম লগ</div>
+                <span class="chevron">›</span>
+            </button>
+
+            <div class="nav-title">সহায়তা</div>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">📄</span> রিপোর্টস</div><span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">🧩</span> ইন্টিগ্রেশন</div><span class="chevron">›</span>
+            </button>
+            <button class="nav">
+                <div class="nav-left"><span class="ico">🔧</span> সেটিংস</div><span class="chevron">›</span>
+            </button>
+
+            <div class="support">
+                <span style="font-size: 20px;">🎧</span>
+                <div>
+                    <b>সাহায্য লাগবে?</b><br>
+                    <span style="font-size:10px;">আমাদের সাথে যোগাযোগ করুন</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard View -->
+        <main>
+            <div class="pagehead">
+                <div class="pagehead-title">
+                    <div class="pagehead-icon">🛍️</div>
+                    <div>
+                        <h1>ড্যাশবোর্ড</h1>
+                        <p>FUTPAT এর সার্বিক সারাংশ এখানে দেখুন</p>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button class="date-picker-btn">📅 মে ১২ – মে ১৮, ২০২৩ ⌄</button>
+                    <button class="btn-header">📥 রিপোর্ট ডাউনলোড</button>
+                </div>
+            </div>
+
+            <!-- Overview Stat Cards -->
+            <div class="stats">
+                <div class="stat-card stat-1">
+                    <div class="stat-info">
+                        <small>মোট পণ্য</small>
+                        <div class="stat-value">48</div>
+                        <div class="stat-change">↑ 12.5% <span>গত মাসের চাইতে</span></div>
+                    </div>
+                    <div class="stat-icon-wrapper">🛒</div>
+                </div>
+                <div class="stat-card stat-2">
+                    <div class="stat-info">
+                        <small>ক্যাটাগরি</small>
+                        <div class="stat-value">12</div>
+                        <div class="stat-change">↑ 8.3% <span>গত মাসের চাইতে</span></div>
+                    </div>
+                    <div class="stat-icon-wrapper">📁</div>
+                </div>
+                <div class="stat-card stat-3">
+                    <div class="stat-info">
+                        <small>মোট অর্ডার</small>
+                        <div class="stat-value">1,248</div>
+                        <div class="stat-change">↑ 16.7% <span>গত মাসের চাইতে</span></div>
+                    </div>
+                    <div class="stat-icon-wrapper">🛍️</div>
+                </div>
+                <div class="stat-card stat-4">
+                    <div class="stat-info">
+                        <small>মোট বিক্রয়</small>
+                        <div class="stat-value">৳ 2,48,750</div>
+                        <div class="stat-change">↑ 22.1% <span>গত মাসের চাইতে</span></div>
+                    </div>
+                    <div class="stat-icon-wrapper">💰</div>
+                </div>
+            </div>
+
+            <!-- Charts and Activity Section -->
+            <div class="content-grid">
+                <!-- Line Chart Panel -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>📈 বিক্রয় সারসংক্ষেপ</h3>
+                        <select class="filter-dropdown">
+                            <option>শেষ ৭ দিন</option>
+                        </select>
+                    </div>
+                    <div class="panel-body">
+                        <div class="line-chart-container">
+                            <svg width="100%" height="100%" viewBox="0 0 500 180" preserveAspectRatio="none">
+                                <!-- Dashed Guide Lines -->
+                                <line x1="0" y1="30" x2="500" y2="30" stroke="#1c2b42" stroke-dasharray="4" />
+                                <line x1="0" y1="80" x2="500" y2="80" stroke="#1c2b42" stroke-dasharray="4" />
+                                <line x1="0" y1="130" x2="500" y2="130" stroke="#1c2b42" stroke-dasharray="4" />
+
+                                <!-- Axis Labels -->
+                                <text x="5" y="30" fill="#637795" font-size="10">৳2L</text>
+                                <text x="5" y="80" fill="#637795" font-size="10">৳1.5L</text>
+                                <text x="5" y="130" fill="#637795" font-size="10">৳1L</text>
+                                <text x="5" y="170" fill="#637795" font-size="10">৳0</text>
+
+                                <!-- Curved Orange Line (This Week) -->
+                                <path d="M 50 150 Q 100 100, 150 90 T 250 110 T 350 80 T 450 60" fill="none"
+                                    stroke="#ff7900" stroke-width="3" />
+                                <!-- Dashed White Line (Last Week) -->
+                                <path d="M 50 160 Q 100 130, 150 115 T 250 110 T 350 100 T 450 90" fill="none"
+                                    stroke="#ffffff" stroke-dasharray="4" stroke-width="2" opacity="0.6" />
+
+                                <!-- Data Dots -->
+                                <circle cx="50" cy="150" r="4" fill="#ff7900" />
+                                <circle cx="150" cy="90" r="4" fill="#ff7900" />
+                                <circle cx="250" cy="110" r="4" fill="#ff7900" />
+                                <circle cx="350" cy="80" r="4" fill="#ff7900" />
+                                <circle cx="450" cy="60" r="4" fill="#ff7900" />
+                            </svg>
+                        </div>
+                        <div
+                            style="display:flex; justify-content:space-between; color:var(--muted); font-size:10px; margin-top:5px; padding:0 20px;">
+                            <span>May 12</span><span>May 13</span><span>May 14</span><span>May 15</span><span>May
+                                16</span><span>May 17</span><span>May 18</span>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background:#ff7900"></div> এই সপ্তাহ
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background:#ffffff"></div> গত সপ্তাহ
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Donut Chart Panel -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>🍕 অর্ডার অনুযায়ী বিক্রয়</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="donut-wrap">
+                            <div class="donut-box">
+                                <svg width="100%" height="100%" viewBox="0 0 42 42">
+                                    <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#1c2b42"
+                                        stroke-width="5"></circle>
+                                    <!-- Orange segment -->
+                                    <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#ff7900"
+                                        stroke-width="5" stroke-dasharray="60.5 39.5" stroke-dashoffset="25"></circle>
+                                    <!-- Blue segment -->
+                                    <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#2685ff"
+                                        stroke-width="5" stroke-dasharray="32.1 67.9" stroke-dashoffset="64.5"></circle>
+                                    <!-- Purple segment -->
+                                    <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#8d46e9"
+                                        stroke-width="5" stroke-dasharray="7.4 92.6" stroke-dashoffset="32.4"></circle>
+                                </svg>
+                                <div class="donut-center">
+                                    ৳2,48,750
+                                    <small>মোট বিক্রয়</small>
+                                </div>
+                            </div>
+                            <div class="donut-legend-list">
+                                <div class="donut-legend-item">
+                                    <span>🟠 অনলাইন পেমেন্ট</span>
+                                    <b>60.5% <small
+                                            style="display:block; font-weight:400; color:var(--muted)">৳1,50,250</small></b>
+                                </div>
+                                <div class="donut-legend-item">
+                                    <span>🔵 ক্যাশ অন ডেলিভারি</span>
+                                    <b>32.1% <small
+                                            style="display:block; font-weight:400; color:var(--muted)">৳79,800</small></b>
+                                </div>
+                                <div class="donut-legend-item">
+                                    <span>🟣 বিকাশ পেমেন্ট</span>
+                                    <b>7.4% <small
+                                            style="display:block; font-weight:400; color:var(--muted)">৳18,700</small></b>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Center Panel (Right Column) -->
+                <div class="right-column">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <h3>🛍️ সাম্প্রতিক অর্ডার</h3>
+                            <button class="btn-view-all">সব দেখুন →</button>
+                        </div>
+                        <div class="order-item">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&auto=format&fit=crop&q=80"
+                                class="order-img" alt="Sneaker">
+                            <div class="order-info">
+                                <b>#ORD-1025</b>
+                                <small>রাহিম উদ্দিন • ২ মিনিট আগে</small>
+                            </div>
+                            <div class="order-price">
+                                <b>৳1,499</b><br>
+                                <span class="pill green">পাঠানো হয়েছে</span>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=100&auto=format&fit=crop&q=80"
+                                class="order-img" alt="Backpack">
+                            <div class="order-info">
+                                <b>#ORD-1024</b>
+                                <small>সায়মা আকতার • ১ ঘণ্টা আগে</small>
+                            </div>
+                            <div class="order-price">
+                                <b>৳899</b><br>
+                                <span class="pill blue">প্রক্রিয়াধীন</span>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&auto=format&fit=crop&q=80"
+                                class="order-img" alt="Watch">
+                            <div class="order-info">
+                                <b>#ORD-1023</b>
+                                <small>মেহেদী হাসান • ২ ঘণ্টা আগে</small>
+                            </div>
+                            <div class="order-price">
+                                <b>৳2,499</b><br>
+                                <span class="pill green">সম্পন্ন</span>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=100&auto=format&fit=crop&q=80"
+                                class="order-img" alt="Shirt">
+                            <div class="order-info">
+                                <b>#ORD-1022</b>
+                                <small>নাজমুল ইসলাম • ৩ ঘণ্টা আগে</small>
+                            </div>
+                            <div class="order-price">
+                                <b>৳1,199</b><br>
+                                <span class="pill orange">নতুন</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-head">
+                            <h3>🔔 সতর্কবার্তা ও নোটিফিকেশন</h3>
+                            <button class="btn-view-all">সব দেখুন →</button>
+                        </div>
+                        <div class="alert-item">
+                            <div class="alert-icon" style="background:rgba(255, 121, 0, 0.2); color:#ff7900">🔔</div>
+                            <div style="flex:1">
+                                <b style="font-size:12px;">লো স্টক অ্যালার্ট</b><br>
+                                <small style="color:var(--muted)">Leather Backpack এর স্টক কম (0)</small>
+                            </div>
+                            <small style="color:var(--muted)">10m আগে</small>
+                        </div>
+                        <div class="alert-item">
+                            <div class="alert-icon" style="background:rgba(255, 60, 60, 0.2); color:#ff3c3c">👤</div>
+                            <div style="flex:1">
+                                <b style="font-size:12px;">আউট অফ স্টক</b><br>
+                                <small style="color:var(--muted)">Denim Jeans এখন স্টক নেই।</small>
+                            </div>
+                            <small style="color:var(--muted)">30m আগে</small>
+                        </div>
+                        <div class="alert-item">
+                            <div class="alert-icon" style="background:rgba(38, 133, 255, 0.2); color:#2685ff">ℹ️</div>
+                            <div style="flex:1">
+                                <b style="font-size:12px;">নতুন অর্ডার এসেছে</b><br>
+                                <small style="color:var(--muted)">Order #ORD-1025 পাওয়া গেছে।</small>
+                            </div>
+                            <small style="color:var(--muted)">45m আগে</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best Selling Products Table -->
+            <div class="panel inventory-panel">
+                <div class="tabs">
+                    <button class="tab active">সর্বাধিক বিক্রীত পণ্য</button>
+                    <button class="tab">কম স্টক পণ্য</button>
+                    <button class="tab">স্টক আউট পণ্য</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>পণ্য</th>
+                            <th>SKU</th>
+                            <th>ক্যাটাগরি</th>
+                            <th>স্টক</th>
+                            <th>মূল্য</th>
+                            <th>অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&auto=format&fit=crop&q=80"
+                                        alt="Sneaker">
+                                    <span>Premium Sneaker</span>
+                                </div>
+                            </td>
+                            <td>SNK-PRM-001</td>
+                            <td>Footwear</td>
+                            <td><span class="stock-badge">128</span></td>
+                            <td>৳1,499</td>
+                            <td>
+                                <button class="btn-action">👁️</button>
+                                <button class="btn-action">✏️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=100&auto=format&fit=crop&q=80"
+                                        alt="Shirt">
+                                    <span>Classic T-Shirt</span>
+                                </div>
+                            </td>
+                            <td>TSH-CLS-002</td>
+                            <td>Apparel</td>
+                            <td><span class="stock-badge low">42</span></td>
+                            <td>৳799</td>
+                            <td>
+                                <button class="btn-action">👁️</button>
+                                <button class="btn-action">✏️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=100&auto=format&fit=crop&q=80"
+                                        alt="Jeans">
+                                    <span>Denim Jeans</span>
+                                </div>
+                            </td>
+                            <td>DNM-JNS-003</td>
+                            <td>Apparel</td>
+                            <td><span class="stock-badge low">17</span></td>
+                            <td>৳1,199</td>
+                            <td>
+                                <button class="btn-action">👁️</button>
+                                <button class="btn-action">✏️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=100&auto=format&fit=crop&q=80"
+                                        alt="Backpack">
+                                    <span>Leather Backpack</span>
+                                </div>
+                            </td>
+                            <td>BAG-LTH-004</td>
+                            <td>Accessories</td>
+                            <td><span class="stock-badge out">0</span></td>
+                            <td>৳2,499</td>
+                            <td>
+                                <button class="btn-action">👁️</button>
+                                <button class="btn-action">✏️</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div
+                    style="padding: 12px 16px; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted);">
+                    <span>মোট ৪ টি পণ্য দেখা যাচ্ছে</span>
+                    <button class="btn-view-all"
+                        style="background:transparent; border:1px solid var(--line); color:var(--orange);">আরও দেখুন
+                        →</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>
